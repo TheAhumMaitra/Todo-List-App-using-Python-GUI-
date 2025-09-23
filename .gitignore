@@ -1,0 +1,5 @@
+.venv
+installers
+Setup inno files
+src/build
+src/dist

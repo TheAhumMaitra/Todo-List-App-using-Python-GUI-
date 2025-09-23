@@ -1,22 +1,22 @@
-# Todo list app - GUI
-import sys
-import os
-from tkinter import Tk, Label, Entry, Button, Checkbutton, IntVar, RAISED, SOLID, END
+from tkinter import * #from tkinter import all
+import os #import os module
+import sys #import sys module
+app = Tk()  # main app
 
-# Determine base path depending on if script is frozen
-if getattr(sys, "frozen", False):
-    # Running as .exe
-    base_path = sys._MEIPASS
-else:
-    base_path = os.path.dirname(__file__)
+# This function can get temp path for the 'icon.ico' file
+def icon_file(file):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
 
-app = Tk() #our  main app
-# Set icon
-icon_path = os.path.join(base_path, "Assets", "icon.ico")
+    return os.path.join(base_path, file)
+# set icon of this app
+icon_path = icon_file('icon.ico')
 app.iconbitmap(icon_path)
 
-app.title("Simple Todo List App")  # setting app's title
-app.geometry('500x700')  # set our app's width to 500 and height to 700
+app.title("Simple Todo List App") #app title
+app.geometry("500x700") #set geometry to '500 x 700; : width x height
 
 # widgets
 
@@ -35,8 +35,8 @@ brand = Label(app, #main app
               pady="10" #padding in y-axis is 10
               )
 # pack the brand text
-brand.pack(padx="10",
-           pady="10")
+brand.pack(padx="10", #padding in x-axis is 10
+           pady="10") #padding in y-axis is 10
 # add task text input filed
 add = Entry(app, #master is 'app'
             font=("Verdana", 20, 'bold'), #font is 'Verdana' and size is 20 and bold text
@@ -45,27 +45,27 @@ add = Entry(app, #master is 'app'
 # pack the input filed for the task
 add.pack(padx="10",  #padding in x-axis is 10
          pady="10") #padding in y-axis is 10
-# x variable for store the value of chcekbuuton (task completed oor not)
+# x variable for store the value of checkbutton (task completed oor not)
 x = IntVar() # x is set to an IntVar()
 
 #delete task function
 def delete_task(widget): #delceraed 'delete_task' function with one argument - 'widget'
     if x.get() == 1: # if we got 1 [it means user clicked the checkbutton {task completed}] from the 'IntVar()'
-        widget.destroy() #then delte the widget
+        widget.destroy() #then delete the widget
 
 #show task as a checkbutton
-def show_task(): #show task button decleared
+def show_task(): #show task button declared
 
     #our task as a checkbutton
     task = Checkbutton(app, #master is app
                         text=f"{add.get()}", #we are trying to get the text from the input filed
                         font=("Arial", 20, 'bold'), #font is 'Arial' and font size is 20 and bold
-                        fg="white", #text color is set to be whhite
+                        fg="white", #text color is set to be white
                         bg="black", #background is black
-                        relief=RAISED, #border tyle is 'RAISED'
+                        relief=RAISED, #border style is 'RAISED'
                         bd="10", #Border width is set to be 10
                         variable=x, #variable x - transfer the INT ( 0 -  not clicked , 1 - clucked ) to x
-                        command=lambda: delete_task(task) #set commond to call a function and passing task to it's argument and this is a lambda function
+                        command=lambda: delete_task(task) #set command to call a function and passing task to it's argument and this is a lambda function
                         )
     # pack our task (show task as checkbutton)
     task.pack(padx="10", #padding in x-axis is 10
@@ -74,7 +74,7 @@ def show_task(): #show task button decleared
 
 #submit the task
 def add_task(): #declaered 'add_task' function
-    submit = Button(app, #submit is a button to sumbit the user''s task (text) from the input filed and masterv is app
+    submit = Button(app, #submit is a button to submit the user''s task (text) from the input filed and master is app
                     text="Add task", #text is 'Add task' for this button
                     font=("Verdana", 20, 'bold'), #font is 'Verdana' and font size is 20 and text is bold
                     fg="white", #text color is white
